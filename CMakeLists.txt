@@ -4,7 +4,9 @@ project(Sdk VERSION 0.1.0 LANGUAGES C CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-find_package(Core CONFIG REQUIRED)
+if(NOT TARGET core::core)
+    find_package(Core CONFIG REQUIRED)
+endif()
 
 add_library(sdk INTERFACE)
 add_library(sdk::sdk ALIAS sdk)
@@ -32,8 +34,9 @@ install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/SdkConfigVersion.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Sdk)
 
+include(CTest)
+
 if(BUILD_TESTING)
-    include(CTest)
     add_executable(sdk_abi_facade_test tests/abi_facade_test.cpp)
     target_link_libraries(sdk_abi_facade_test PRIVATE sdk::sdk)
     target_compile_features(sdk_abi_facade_test PRIVATE cxx_std_23)
