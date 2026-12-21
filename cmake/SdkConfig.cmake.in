@@ -1,0 +1,8 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Core CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/SdkTargets.cmake")
+
+check_required_components(Sdk)
